@@ -12,13 +12,23 @@ module.exports = {
     // webpack的resolve配置
     resolve: {
       // 用于配置webpack在尝试过程中用到的后缀列表
-      extensions: ['.js', '.jsx', '.ts', '.tsx','.esm.js', '.umd.js', '.min.js', '.json', '.mjs'],
+      extensions: [
+        '.js',
+        '.jsx',
+        '.ts',
+        '.tsx',
+        '.esm.js',
+        '.umd.js',
+        '.min.js',
+        '.json',
+        '.mjs'
+      ],
       alias: {
         '@': resolve('src'),
-        'react/jsx-runtime': 'react/jsx-runtime.js',
+        'react/jsx-runtime': 'react/jsx-runtime.js'
         // $function: resolve('src/function'),
         // $utils: resolve('src/utils'),
-      },
+      }
       // conditionNames: ['require']
     },
     createDeclaration: false, // 打包时是否创建ts声明文件
@@ -30,11 +40,12 @@ module.exports = {
     // cssLoaderUrl: true,
     // cssLoaderUrlDir: 'editor/fontawesome-free',
     moduleRules: [], // 用于配置自定义loaders
-    plugins: [], // 用于配置自定义plugins
+    plugins: [] // 用于配置自定义plugins
   },
   dev: {
-    entry: { // 本地调试模式的入口
-      index: './src/index.tsx',
+    entry: {
+      // 本地调试模式的入口
+      index: './src/index.tsx'
     },
     // 用于开启本地调试模式的相关配置信息
     NODE_ENV: 'development',
@@ -55,24 +66,25 @@ module.exports = {
       '/apiTest': {
         target: 'http://api-test.com.cn', // 不支持跨域的接口根地址
         ws: true,
-        changeOrigin: true,
-      },
+        changeOrigin: true
+      }
     }
   },
   build: {
-    entry: { // webpack构建入口
-      index: './src/index.tsx',
+    entry: {
+      // webpack构建入口
+      index: './src/index.tsx'
       // editor:  './src/mobile.tsx'
     },
     // 用于构建生产环境代码的相关配置信息
     NODE_ENV: 'production',
-    assetsRoot: resolve('./demo-6.11.0'), // 打包后的文件绝对路径（物理路径）
-    assetsPublicPath: 'https://aisuda.github.io/amis-editor-demo/demo-6.11.0/', // 设置静态资源的引用路径（根域名+路径）
+    assetsRoot: resolve('./dist'), // 打包后的文件绝对路径（物理路径）
+    assetsPublicPath: 'https://lowcode.jiubanqingchen.cn/', // 设置静态资源的引用路径（根域名+路径）
     assetsSubDirectory: '', // 资源引用二级路径
     productionSourceMap: false,
     productionGzip: false,
     productionGzipExtensions: ['js', 'css', 'json'],
     plugins: [new MonacoWebpackPlugin()],
-    bundleAnalyzerReport: false,
+    bundleAnalyzerReport: false
   }
 };
